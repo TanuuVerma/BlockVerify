@@ -1,0 +1,15 @@
+import { useEffect, useState } from 'react';
+import { ShieldCheck, LoaderCircle, FileText, Fingerprint } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { supabase } from '@/integrations/supabase/client';
+import { hashFile, verificationSchema, type Verification } from '@/lib/blockverify/integrity';
+import { Shell, PageHeading, InfoSection } from './shell';
+import { FileUpload } from './upload';
+import { VerificationReport } from './report';
+import { usePlatform } from './provider';
+import { toast } from 'sonner';
+export function VerifyPage({initialId=''}:{initialId?:string}) {const [id,setId]=useState(initialId);const [mode,setMode]=useState<'file'|'id'>(initialId?'id':'file');const [file,setFile]=useState<File|null>(null);const [report,setReport]=useState<Verification|null>(null);const [busy,setBusy]=useState(false);const {refresh}=usePlatform();useEffect(()=>{setId(initialId);setMode(initialId?'id':'file');setReport(null);},[initialId]);
+ async function verify(e:React.FormEvent){e.preventDefault();if(mode==='file'&&!file){toast.error('Upload a document to verify.');return;}setBusy(true);setReport(null);try{const fingerprint=mode==='file'&&file?await hashFile(file):undefined;const {data,error}=await supabase.rpc('verify_document',{...(id.trim()?{doc_id:id.trim().toUpperCase()}:{}),...(fingerprint?{file_hash:fingerprint}:{})});if(error)throw error;setReport(verificationSchema.parse(data));await refresh();}catch(e){toast.error(e instanceof Error?e.message:typeof e==='object'&&e&&'message' in e?String(e.message):'Verification failed. Please try again.');}finally{setBusy(false);}}
+ return <Shell><PageHeading title="Verify Document" description="Check the fingerprint. Confirm the issuer. Know what to trust."/><div className="form-layout"><div><div className="mode-tabs"><Button variant="ghost" className={mode==='file'?'selected':''} onClick={()=>{setMode('file');setReport(null);}}><FileText/>File upload</Button><Button variant="ghost" className={mode==='id'?'selected':''} onClick={()=>{setMode('id');setReport(null);}}><Fingerprint/>Document ID</Button></div><form onSubmit={verify} className="verify-form form-stack">{mode==='file'&&<FileUpload file={file} onChange={f=>{setFile(f);setReport(null);}}/>}<label>{mode==='id'?'Document ID':'Document ID (optional, recommended for altered-file detection)'}<Input value={id} onChange={e=>{setId(e.target.value);setReport(null);}} required={mode==='id'} placeholder="BV-XXXXXXXXXXXX" maxLength={50}/></label>{mode==='file'&&<p className="text-xs text-muted-foreground leading-relaxed">Without a document ID, an unknown fingerprint returns UNREGISTERED. With an ID, a mismatched fingerprint returns ALTERED.</p>}<div className="form-actions"><Button type="submit" disabled={busy}>{busy?<LoaderCircle className="loading-icon"/>:<ShieldCheck/>}{busy?'Checking integrity…':'Verify document'}</Button></div></form>{report&&<VerificationReport report={report}/>}</div><InfoSection/></div></Shell>;
+}
