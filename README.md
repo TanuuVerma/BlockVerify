@@ -1,6 +1,8 @@
 ## BlockVerify – Blockchain-Based Digital Document Authentication & Verification
 
-## About the Project
+
+
+📌## About the Project
 
 BlockVerify is a blockchain-based digital document authentication and verification platform designed to ensure the authenticity, integrity, and transparency of digital documents.
 
@@ -8,7 +10,7 @@ The platform uses blockchain technology to provide a secure and tamper-resistant
 
 It provides separate dashboards for document issuers and verifiers, allowing authorized institutions to issue documents and users to verify their authenticity efficiently.
 
-## Key Features
+✨## Key Features
 
 - Issuer Dashboard: Allows authorized institutions to issue and manage digital documents.
 - Verifier Dashboard: Enables users to verify document authenticity.
@@ -31,7 +33,7 @@ pnpm i
 pnpm dev
 ```
 
-## Built with
+🛠️## Built with
 
 - TanStack Start
 - TypeScript
@@ -42,7 +44,7 @@ pnpm dev
 - Cryptography: ECDSA
 - Version Control: Git and GitHub
 
-## Project Workflow
+⚙️## Project Workflow
 
 - An authorized institution issues a digital document.
 - Document-related verification data is recorded using the blockchain mechanism.
