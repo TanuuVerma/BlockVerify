@@ -1,24 +1,34 @@
-# Welcome to your Lovable project
+## BlockVerify – Blockchain-Based Digital Document Authentication & Verification
 
-This project was built with [Lovable](https://lovable.dev).
+## About the Project
 
-## Build with Lovable
+BlockVerify is a blockchain-based digital document authentication and verification platform designed to ensure the authenticity, integrity, and transparency of digital documents.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+The platform uses blockchain technology to provide a secure and tamper-resistant verification mechanism, helping institutions and organizations reduce document forgery and unauthorized modifications.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+It provides separate dashboards for document issuers and verifiers, allowing authorized institutions to issue documents and users to verify their authenticity efficiently.
+
+## Key Features
+
+- Issuer Dashboard: Allows authorized institutions to issue and manage digital documents.
+- Verifier Dashboard: Enables users to verify document authenticity.
+- Blockchain-Based Verification: Uses blockchain to maintain tamper-resistant document records.
+- QR Code / Document Lookup: Supports convenient document verification.
+- Document Revocation: Allows issued documents to be revoked when required.
+- Institutional Dashboard: Displays document statistics and verification activity.
+- Audit Logs: Maintains records of document-related activities.
+- Responsive Interface: Designed to work on both desktop and mobile devices.
+
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefer working locally? You need Node.js and pnpm 
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
 pnpm i
-pnpm  dev
+pnpm dev
 ```
 
 ## Built with
@@ -27,3 +37,16 @@ pnpm  dev
 - TypeScript
 - React
 - Tailwind CSS
+- Blockchain: Ethereum
+- Smart Contracts: Solidity
+- Cryptography: ECDSA
+- Version Control: Git and GitHub
+
+## Project Workflow
+
+- An authorized institution issues a digital document.
+- Document-related verification data is recorded using the blockchain mechanism.
+- A unique document identifier or QR code can be used for lookup.
+- A verifier submits the document details for verification.
+- The system checks the recorded information and displays the verification status.
+- Revoked documents are identified during verification.
